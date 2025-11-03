@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="cs-cz">
+
+<head>
+    <link rel="stylesheet" href="css/styl.css" type="text/css" />
+    <meta charset="utf-8" />
+    <meta name="description" content="Osobní web Filipa Kačírka." />
+    <meta name="keywords" content="portfolio, programátor, Filip Kačírek, webdeveloper" />
+    <meta name="author" content="Filip Kačírek" />
+    <title>Kontakt</title>
+    <link rel="icon" href="media/obrazky/ikona.png" />
+</head>
+
+<body>
+    <!--Navigační menu-->
+    <header>
+        <div id="logo"><a href="index.html">
+                <h1>Filip <span>Kačírek</span></h1>
+                <small>webdeveloper</small>
+            </a></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Domů</a></li>
+                <li><a href="projekty.html">Moje projekty</a></li>
+                <li><a class="kontakt-navigace" href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <header>
+
+            <h1>Kontakt</h1>
+        </header>
+        <section>
+
+            <form id="contactForm" class="kontakt-formular">
+                <label for="name">Jméno:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Zpráva:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <!-- Honeypot (skrytý prvek) -->
+                <input type="text" name="hp" style="display:none">
+
+                <!-- Skrytý časový údaj -->
+                <input type="hidden" name="formTime" id="formTime">
+
+                <button type="submit">Odeslat zprávu</button>
+            </form>
+
+            <p id="responseMsg"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Vytvořil &copy;Filip Kačírek 2025
+    </footer>
+
+    <script>
+        const form = document.getElementById("contactForm");
+        const responseMsg = document.getElementById("responseMsg");
+        document.getElementById("formTime").value = Date.now();
+
+        form.addEventListener("submit", async e => {
+            e.preventDefault();
+            responseMsg.textContent = "Odesílám...";
+
+            const res = await fetch("https://script.google.com/macros/s/AKfycbzEkkHUUKMR7i5SF91wcve3evE_cMvDMnPrGsfoOK2pVQUcmJJa0CSdIp9rFL-10OXFVw/exec", {
+                method: "POST",
+                body: new FormData(form)
+            });
+
+            const data = await res.json();
+
+            if (data.status === "ok") {
+                responseMsg.textContent = "Zpráva úspěšně odeslána!";
+                form.reset();
+            } else if (data.status === "spam") {
+                responseMsg.textContent = "Zpráva zamítnuta jako spam.";
+            } else {
+                responseMsg.textContent = "Došlo k chybě, zkuste to znovu.";
+            }
+        });
+    </script>
+
+</body>
+
+</html>

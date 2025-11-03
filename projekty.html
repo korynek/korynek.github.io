@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="cs-cz">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Filip Kačírek" />
+    <title>Projekty</title>
+    <link rel="stylesheet" href="css/styl.css" type="text/css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+    <link rel="icon" href="media/obrazky/ikona.png" />
+
+</head>
+
+<body>
+    <!--Navigační menu-->
+    <header>
+        <div id="logo"><a href="index.html">
+                <h1>Filip <span>Kačírek</span></h1>
+                <small>webdeveloper</small>
+            </a></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Domů</a></li>
+                <li class="aktivni"><a href="projekty.html">Moje projekty</a></li>
+                <li><a class="kontakt-navigace" href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Moje projekty</h1>
+
+        <h2>PojistkoMat</h2>
+        <p>Webová aplikace vytvořená v Django (Python) sloužící k evidenci pojištěnců, pojištění a pojistných událostí.
+            Umožňuje správu dat podle uživatelských rolí a přehledně zobrazuje všechny relevantní informace.</p>
+
+        <p style="margin-top: 20px;"><strong>Hlavní funkce</strong></p>
+        <ul>
+            <li>registrace a přihlášení uživatelů (včetně role pojištěnec a administrátor)</li>
+            <li>správa pojištěnců – přidání, úprava, mazání, detail pojištěnce</li>
+            <li>evidence pojištění – typ pojištění, částka, platnost, vazba na pojištěnce</li>
+            <li>správa pojistných událostí navázaných na konkrétní pojištění a pojištěnce</li>
+            <li>přehledné rozhraní s oddělením práv a funkcí podle role uživatele</li>
+            <li>základní bezpečnostní kontroly a ochrana přístupu</li>
+            <li>přehledná databázová struktura a CRUD operace</li>
+        </ul>
+
+        <p style="margin-top: 20px;"><strong>Cíl projektu</strong></p>
+        <p>Ukázat schopnost samostatně navrhnout, naprogramovat a propojit kompletní webovou aplikaci s databází,
+            autentizací a správou dat pomocí Django frameworku.</p>
+
+        <div class="video-galerie">
+
+            <a href="media/videa/pojistkomat - registrace uzivatele.mp4" class="glightbox" data-gallery="pojistkomat"
+                data-title="<strong>Registrace nového uživatele</strong>
+                <p>Uživatel je po prvním přihlášení vyzván, aby doplnil svoje osobní údaje a poté přesměrován na svoji kartu</p>">
+                <img src="media/obrazky/pojistkomat_registrace.JPG" alt="Registrace uživatele">
+            </a>
+
+            <a href="media/videa/pojistkomat - role.mp4" class="glightbox" data-gallery="pojistkomat" data-title="<strong>Funkční role admin/uživatel</strong>
+                <p>Admin - správa všech uživatelů, pojištení a pojistných událostí + přístup ke CRUD operacím</p>
+                <p>Uživatel - přístup pouze na svoji kartu, může měnit své údaje</p>">
+                <img src="media/obrazky/pojistkomat_prihlaseni.JPG" alt="Admin – správa uživatelů">
+            </a>
+
+            <a href="media/videa/pojistkomat - pojisteni.mp4" class="glightbox" data-gallery="pojistkomat"
+                data-title="<strong>Vytvořerní nového pojištění</strong>">
+                <img src="media/obrazky/pojistkomat_pojisteni.JPG" alt="Vytvoření nového pojištění">
+            </a>
+
+            <a href="media/videa/pojistkomat - pojistna udalost.mp4" class="glightbox" data-gallery="pojistkomat"
+                data-title="<strong>Vytvoření nové pojistné události</strong>">
+                <img src="media/obrazky/pojistkomat_udalost.JPG" alt="Vytvoření nové pojistné události">
+            </a>
+
+        </div>
+        
+    </main>
+
+    <footer>
+        Vytvořil &copy;Filip Kačírek 2025
+    </footer>
+
+    <script>
+        const lightbox = GLightbox({
+            touchNavigation: true,
+            loop: true,
+            autoplayVideos: true
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="cs-cz">
+
+<head>
+    <link rel="stylesheet" href="css/styl.css" type="text/css" />
+    <meta charset="utf-8" />
+    <meta name="description" content="Osobní web Filipa Kačírka." />
+    <meta name="keywords" content="portfolio, programátor, Filip Kačírek, webdeveloper" />
+    <meta name="author" content="Filip Kačírek" />
+    <title>Můj osobní web</title>
+    <link rel="icon" href="media/obrazky/ikona.png" />
+</head>
+
+<body>
+    <!--Navigační menu-->
+    <header>
+        <div id="logo"><a href="index.html">
+                <h1>Filip <span>Kačírek</span></h1>
+                <small>webdeveloper</small>
+            </a></div>
+        <nav>
+            <ul>
+                <li class="aktivni"><a href="index.html">Domů</a></li>
+                <li><a href="projekty.html">Moje projekty</a></li>
+                <li><a class="kontakt-navigace" href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!--O mně-->
+        <h1>O mně</h1>
+        <p>Jmenuji se Filip Kačírek a je mi <span id="vek"></span> let. Jsem <strong>začínající Python
+                developer</strong> se zaměřením na tvorbu <strong>webových aplikací.</strong>
+            Absolvoval jsem akreditovaný
+            rekvalifikační kurz ITnetwork, kde jsem získal znalosti z Pythonu, objektově orientovaného programování,
+            práce s databázemi a moderního web designu.</p>
+        <p>Vynikám samostatností, schopností rychle se učit a hledat efektivní řešení problémů. Mám silnou vnitřní
+            motivaci neustále se zlepšovat, chápat věci do hloubky a přizpůsobit se novým technologiím i týmovému
+            prostředí. Hledám příležitost, kde mohu uplatnit svůj potenciál, získávat praxi a růst spolu s firmou.</p>
+
+        <!--Vzdělání-->
+        <h2>Vzdělání</h2>
+        <p>Akreditovaný rekvalifikační kurz <strong>Tvorba WWW aplikací</strong> u ITnetwork s.r.o.</p>
+        <p>Kurz probíhal od 1. 6. 2025, byl ukončen 14. 10. 2025 závěrečnou zkouškou a probíhal formou distanční výuky v
+            celkovém rozsahu 193 hodin.</p>
+
+        <p><strong>Obsah kurzu:</strong></p>
+        <ul>
+            <li>Python - základy, objektově orientované programování</li>
+            <li>JavaScript - základy</li>
+            <li>Django a React - tvorba webových aplikací</li>
+            <li>Databáze - SQLite</li>
+            <li>Git, testování, Best Practices a moderní webdesign</li>
+        </ul>
+        <a href="media/obrazky/certifikat_ITnetwork.pdf" class="certifikat">Zobrazit certifikát</a>
+
+        <!--Hard skills-->
+        <h2>Hard skills</h2>
+        <ul>
+            <li>Cizí jazyk - angličtina na pokročilé úrovni</li>
+            <li>Základy programování a vývoj webových aplikací</li>
+            <li>Práce s daty</li>
+            <li>Finanční strategie - analýza trhů, risk management, backtesting strategií</li>
+        </ul>
+
+        <!--Soft skills-->
+        <h2>Soft skills</h2>
+        <ul>
+            <li>Schopnost rychle se učit</li>
+            <li>Samostatnost</li>
+            <li>Analytické myšlení - schopnost řešit složité problémy systematicky a efektivně</li>
+            <li>Sebeřízení a disciplína - plánování, dlouhodobé cílení na výsledky</li>
+        </ul>
+
+
+        <a href="kontakt.html" class="kontakt-tlacitko">Kontaktujte mě</a>
+        <a href="projekty.html" class="projekty-tlacitko">Moje projekty</a>
+
+    </main>
+
+    <footer>
+        Vytvořil &copy;Filip Kačírek 2025
+    </footer>
+
+    <script>
+        const datumNarozeni = new Date(2003, 11, 10);
+        const dnes = new Date();
+        let vek = dnes.getFullYear() - datumNarozeni.getFullYear();
+        const narozeninyLetos = new Date(dnes.getFullYear(), datumNarozeni.getMonth(), datumNarozeni.getDate());
+        if (dnes < narozeninyLetos) vek--;
+        document.getElementById("vek").textContent = vek;
+    </script>
+
+</body>
+
+</html>
